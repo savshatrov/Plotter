@@ -55,6 +55,17 @@ export function App() {
 `onChange` receives the complete updated block array after dragging or changing a connection,
 so it can be persisted and passed back to `Plotter` on the next render.
 
+Use `onSelection` to receive the selected block, including its current position and generic data:
+
+```tsx
+<Plotter
+  blocks={blocks}
+  onSelection={(block) => {
+    if (block) console.log('Selected:', block.name, block.data)
+  }}
+/>
+```
+
 Canvas colors can be customized without replacing the package stylesheet:
 
 ```tsx

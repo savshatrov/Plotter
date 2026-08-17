@@ -14,16 +14,23 @@ import type { Block, Connection, DragState, PlotterBlock, PlotterColors, Point }
 export type PlotterProps<TData = unknown> = {
   blocks: PlotterBlock<TData>[]
   colors?: Partial<PlotterColors>
+  onSelection?: (block: PlotterBlock<TData> | undefined) => void
   onChange?: (blocks: PlotterBlock<TData>[]) => void
 }
 
-export function Plotter<TData = unknown>({ blocks: input, colors, onChange }: PlotterProps<TData>) {
+export function Plotter<TData = unknown>({
+  blocks: input,
+  colors,
+  onSelection,
+  onChange,
+}: PlotterProps<TData>) {
   const normalized = useMemo(() => normalizeBlocks(input), [input])
   return (
     <PlotterInstance<TData>
       key={JSON.stringify(input)}
       initial={normalized}
       colors={colors}
+      onSelection={onSelection}
       onChange={onChange}
     />
   )
@@ -32,10 +39,12 @@ export function Plotter<TData = unknown>({ blocks: input, colors, onChange }: Pl
 function PlotterInstance<TData>({
   initial,
   colors,
+  onSelection,
   onChange,
 }: {
   initial: ReturnType<typeof normalizeBlocks>
   colors: Partial<PlotterColors> | undefined
+  onSelection: ((block: PlotterBlock<TData> | undefined) => void) | undefined
   onChange: ((blocks: PlotterBlock<TData>[]) => void) | undefined
 }) {
   const [blocks, setBlocks] = useState(initial.blocks)
@@ -116,8 +125,17 @@ function PlotterInstance<TData>({
         tool="select"
         zoom={zoom}
         pan={pan}
-        onSelectConnection={setSelected}
-        onSelectBlock={setSelectedBlock}
+        onSelectConnection={(id) => {
+          setSelected(id)
+          setSelectedBlock('')
+          onSelection?.(undefined)
+        }}
+        onSelectBlock={(id) => {
+          setSelectedBlock(id)
+          setSelected('')
+          const block = blocks.find((item) => item.id === id)
+          if (block) onSelection?.(serializeBlocks<TData>([block], connections)[0])
+        }}
         onBlockPointerDown={startDrag}
         onCanvasPointerDown={() => undefined}
         onPointerMove={moveDrag}

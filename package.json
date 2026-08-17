@@ -1,8 +1,10 @@
 {
-  "name": "plotter",
-  "version": "1.0.1",
+  "name": "@sav/plotter",
+  "version": "1.0.0",
   "private": false,
   "type": "module",
+  "author": "https://github.com/saveliyshatrov",
+  "license": "MIT",
   "packageManager": "pnpm@11.0.6",
   "scripts": {
     "dev": "vite",
@@ -41,17 +43,17 @@
   },
   "devDependencies": {
     "@eslint/js": "latest",
+    "@vitejs/plugin-react": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@vitejs/plugin-react": "latest",
     "eslint": "latest",
     "eslint-plugin-react-hooks": "latest",
     "eslint-plugin-react-refresh": "latest",
     "prettier": "latest",
-    "react": "latest",
-    "react-dom": "latest",
     "typescript": "^5.8.3",
     "typescript-eslint": "latest",
-    "vite": "latest"
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
   }
 }

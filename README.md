@@ -5,14 +5,14 @@ React and TypeScript infinite canvas with draggable blocks and configurable conn
 ## Install
 
 ```bash
-pnpm add plotter react react-dom
+pnpm add @savshatrov/plotter react react-dom
 ```
 
 ## Usage
 
 ```tsx
-import { Plotter } from 'plotter'
-import 'plotter/style.css'
+import { Plotter } from '@savshatrov/plotter'
+import '@savshatrov/plotter/style.css'
 
 export function App() {
   return (

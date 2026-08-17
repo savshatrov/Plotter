@@ -1,0 +1,57 @@
+{
+  "name": "plotter",
+  "version": "1.0.1",
+  "private": false,
+  "type": "module",
+  "packageManager": "pnpm@11.0.6",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm run typecheck && vite build && pnpm run declarations",
+    "declarations": "tsc -p tsconfig.lib.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "pack:check": "pnpm pack --dry-run",
+    "preview": "vite preview"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/plotter.umd.cjs",
+  "module": "./dist/plotter.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/plotter.js",
+      "require": "./dist/plotter.umd.cjs"
+    },
+    "./style.css": "./dist/plotter.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "lucide-react": "latest"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "eslint": "latest",
+    "eslint-plugin-react-hooks": "latest",
+    "eslint-plugin-react-refresh": "latest",
+    "prettier": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "latest",
+    "vite": "latest"
+  }
+}
